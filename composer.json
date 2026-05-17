@@ -1,0 +1,63 @@
+{
+    "name": "banulakwin/laravel-metadata",
+    "description": "Config-driven application metadata as key/value rows per group, with typed defaults and sync from PHP config.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "metadata", "config", "key-value", "settings", "feature-flags"],
+    "homepage": "https://github.com/banulalakwindu/laravel-metadata",
+    "support": {
+        "issues": "https://github.com/banulalakwindu/laravel-metadata/issues",
+        "source": "https://github.com/banulalakwindu/laravel-metadata"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.21",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Banulakwin\\Metadata\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Banulakwin\\Metadata\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Banulakwin\\Metadata\\MetadataServiceProvider"
+            ],
+            "aliases": {
+                "Meta": "Banulakwin\\Metadata\\Facades\\Meta"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "preferred-install": "dist"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-html coverage",
+        "pint": "pint",
+        "pint:check": "pint --test",
+        "phpstan": "phpstan analyse",
+        "analyse": "@phpstan",
+        "quality": ["@pint", "@phpstan", "@test"]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
